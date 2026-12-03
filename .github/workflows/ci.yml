@@ -15,15 +15,15 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
+        uses: actions/checkout@v7
 
       - name: Install pnpm
-        run: npm install -g pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -36,6 +36,12 @@ jobs:
 
       - name: Run Prettier check
         run: pnpm format:check
+
+      - name: Install browsers
+        run: pnpm test:browser:install
+
+      - name: Run tests
+        run: pnpm test
 
       - name: Build the project
         run: pnpm build
